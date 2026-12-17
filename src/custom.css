@@ -116,6 +116,25 @@ html[data-emilia-theme="on"][data-emilia-custom="on"] main [aria-hidden="true"][
 html[data-emilia-theme="on"][data-emilia-custom="on"] main [aria-hidden="true"][class*="_background_"][class*="_fade_"]{background:transparent!important}
 html[data-emilia-theme="on"][data-emilia-custom="on"] main button.bg-composer-primary{color:var(--emilia-on-accent)!important}
 
+/* The Windows shell draws its own backing and composer footer above the wallpaper. */
+html[data-emilia-theme="on"][data-emilia-custom="on"] #root [data-app-shell-frame][data-app-shell-page-surface] {
+  background-image:none!important;
+}
+html[data-emilia-theme="on"][data-emilia-custom="on"] #root [data-app-shell-surface-backing][aria-hidden="true"] {
+  background:transparent!important;
+}
+html[data-emilia-theme="on"][data-emilia-custom="on"] #root main [class*="shiftWithTranscript-"].pointer-events-none,
+html[data-emilia-theme="on"][data-emilia-custom="on"] #root main [class*="shiftWithTranscript-"].pointer-events-none::before,
+html[data-emilia-theme="on"][data-emilia-custom="on"] #root main [class*="shiftWithTranscript-"].pointer-events-none::after {
+  background:transparent!important;
+}
+html[data-emilia-theme="on"][data-emilia-custom="on"] #root :is(header[data-app-shell-titlebar],[data-composer-layout][data-composer-surface-variant]) {
+  background:rgba(var(--emilia-panel),var(--emilia-custom-alpha))!important;
+  backdrop-filter:blur(var(--emilia-custom-blur))!important;
+  border-color:rgba(var(--emilia-accent),.3)!important;
+  color:var(--emilia-fg)!important;
+}
+
 /* The new-chat mode switch uses its own colors instead of the shared header. */
 html[data-emilia-theme="on"][data-emilia-custom="on"] [class~="@container/home-mode-toggle"] {
   --color-text-mode-toggle-primary:var(--emilia-fg);

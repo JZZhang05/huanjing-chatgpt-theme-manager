@@ -22,6 +22,26 @@ if(-not $NoDesktop){Shortcut (Join-Path ([Environment]::GetFolderPath('Desktop')
 $startup=Join-Path ([Environment]::GetFolderPath('Startup')) '幻景主题管理器.lnk'
 if(-not $NoStartup){Shortcut $startup (Join-Path $env:WINDIR 'System32\wscript.exe') ('"'+(Join-Path $themeRoot 'Autostart.vbs')+'"')}
 elseif(Test-Path -LiteralPath $startup){$old=$ws.CreateShortcut($startup);if($old.Arguments -eq ('"'+(Join-Path $themeRoot 'Autostart.vbs')+'"')){Remove-Item -LiteralPath $startup}}
+# Refresh existing launch links owned by this installation or its legacy wrapper.
+$wrapper=Join-Path $env:LOCALAPPDATA 'EmiliaLaunchOrder\Start.vbs'
+$wrapped=(Test-Path -LiteralPath $wrapper -PathType Leaf) -and
+ ([IO.File]::ReadAllText($wrapper).Contains(('root="'+$themeRoot+'"')))
+$entries=@(
+ (Join-Path ([Environment]::GetFolderPath('Desktop')) 'ChatGPT.lnk'),
+ (Join-Path ([Environment]::GetFolderPath('Programs')) 'ChatGPT（自动主题）.lnk'),
+ (Join-Path $env:APPDATA 'Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar\ChatGPT.lnk')
+)
+foreach($entry in $entries){
+ if($NoDesktop -and $entry -eq $entries[0]){continue}
+ if(!(Test-Path -LiteralPath $entry -PathType Leaf)){continue}
+ $link=$ws.CreateShortcut($entry)
+ $direct=$link.TargetPath -eq $watcher -and !$link.Arguments
+ $legacy=$wrapped -and $link.TargetPath -eq (Join-Path $env:windir 'System32\wscript.exe') -and $link.Arguments -eq ('"'+$wrapper+'"')
+ if($direct -or $legacy){
+  try{$link.TargetPath=$watcher;$link.Arguments='';$link.WorkingDirectory=$themeRoot;$link.Save()}
+  catch{Write-Warning "无法更新快捷方式 $entry"}
+ }
+}
 # Migrate only shortcuts owned by this installation.
 $legacyPrograms=Join-Path ([Environment]::GetFolderPath('Programs')) 'Emilia Theme'
 $legacyLinks=@(

@@ -1,5 +1,7 @@
 # 幻景 · ChatGPT 主题管理器
 
+从幻景入口启动 ChatGPT 时，启动器先检查主题后台进程。若进程尚未运行，启动器会先启动它，最多等待 12 秒，再继续打开 ChatGPT。后台进程已运行时无需等待。
+
 为官方 ChatGPT Windows 客户端添加壁纸、动态背景和随壁纸调整的界面配色。
 
 [下载安装包](https://github.com/JZZhang05/huanjing-chatgpt-theme-manager/releases/latest) · [使用说明](docs/usage.md) · [常见问题](docs/troubleshooting.md) · [更新记录](CHANGELOG.md)
@@ -18,13 +20,13 @@
 ## 安装
 
 1. 安装并登录[新版官方 ChatGPT Windows 客户端](https://learn.chatgpt.com/docs/windows/windows-app)。
-2. 从 [Releases](https://github.com/JZZhang05/huanjing-chatgpt-theme-manager/releases) 下载 Huanjing-Setup-1.1.1.exe，选择独立安装目录，例如 D:\Huanjing。
+2. 从 [Releases](https://github.com/JZZhang05/huanjing-chatgpt-theme-manager/releases/latest) 下载最新的 Huanjing-Setup 安装包，选择独立安装目录，例如 D:\Huanjing。
 3. 安装后在 ChatGPT 右下角打开「◈ 幻景」。首次接入可能需要正常重开应用，请先完成正在进行的操作。
 
 支持 Windows 10/11 x64、.NET Framework 4.8。安装包自带 Node.js 和 Python，无需另行配置。
 导入新壁纸需要 Steam、Wallpaper Engine 和作品访问权限；首次转换会下载并校验编码工具。
 
-已在官方客户端 **26.1016.8622.0** 验证。其内部包名为 OpenAI.Codex_2p2nqsd0c76g0，程序入口为 ChatGPT.exe。
+已在官方客户端 **26.1117.3838.0** 验证。其内部包名为 OpenAI.Codex_2p2nqsd0c76g0，程序入口为 ChatGPT.exe。
 旧版独立 ChatGPT、网页、macOS、Linux、手机和 ARM64 未适配。官方更新改变界面或连接方式时，可能需要更新本工具。
 
 ## 公开版素材

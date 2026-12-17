@@ -79,7 +79,9 @@ def main():
         for file in sorted(PAYLOAD.rglob('*')):
             if file.is_file(): output.write(file,file.relative_to(PAYLOAD).as_posix())
     setup=BUILD/'Setup.cs'
-    setup.write_text((ROOT/'installer/Setup.cs').read_text(encoding='utf8').replace('1.1.0',version),encoding='utf8')
+    setup_source=(ROOT/'installer/Setup.cs').read_text(encoding='utf8')
+    setup.write_text(setup_source.replace('1.1.0',version)
+                      .replace('26.1016.8622.0',config['testedClientVersion']),encoding='utf8')
     installer=DIST/('Huanjing-Setup-'+version+'.exe')
     compile_cs(setup,installer,[
         '/reference:System.Drawing.dll','/reference:System.IO.Compression.dll',

@@ -115,6 +115,17 @@ static class AutoThemeLauncher {
    finally{Marshal.FinalReleaseComObject(manager);}
   }
  }
+ static void WaitForThemeWorker(){
+  if(WorkerAlive())return;
+  StartWorker();
+  Stopwatch elapsed=Stopwatch.StartNew();
+  while(elapsed.ElapsedMilliseconds<12000){
+   Thread.Sleep(200);
+   if(WorkerAlive())return;
+   if(File.Exists(Path.Combine(Root,"stop.flag")))return;
+  }
+  Log("Theme worker timeout; continuing app launch.");
+ }
  static bool Open(bool repair,bool activateExisting,bool forceConnection){
   using(Mutex gate=new Mutex(false,"Local\\EmiliaTheme.Launch.v4")){
    bool entered=false;try{try{entered=gate.WaitOne(100);}catch(AbandonedMutexException){entered=true;}if(!entered)return false;
@@ -131,7 +142,9 @@ static class AutoThemeLauncher {
      }
     }
     // The updater may register a new version while the old window closes.
-    if(!Resolve(true))return false;Activate();StartWorker();return true;
+    if(!Resolve(true))return false;
+    WaitForThemeWorker();
+    Activate();return true;
    }finally{if(entered)gate.ReleaseMutex();}
   }
  }

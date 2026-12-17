@@ -1,16 +1,22 @@
 # 幻景 · 使用说明
 
-版本 1.1.1 · 公开发行版 · 2026-10-24
+版本 1.1.3 · 公开发行版 · 2026-12-17
 
 ## 安装与启用
 
+从幻景入口启动 ChatGPT 时，启动器先检查主题后台进程。若进程尚未运行，启动器会先启动它，最多等待 12 秒，再继续打开 ChatGPT。后台进程已运行时无需等待。
+
+升级会更新本安装目录对应的桌面、开始菜单和已有任务栏入口，并兼容旧版启动顺序脚本。保留原有壁纸与配色。通过官方应用入口启动时不保证这一顺序。
+
+本版同时包含 1.1.2 的聊天区壁纸和面板透明度适配。
+
 需要 Windows 10/11 x64、.NET Framework 4.8，以及已安装并登录的新版官方 ChatGPT Windows 客户端。
-已验证客户端 26.1016.8622.0。内部包名为 OpenAI.Codex_2p2nqsd0c76g0，主程序为 ChatGPT.exe。
+已验证客户端 26.1117.3838.0。内部包名为 OpenAI.Codex_2p2nqsd0c76g0，主程序为 ChatGPT.exe。
 旧版独立 ChatGPT 客户端、网页、macOS、Linux、手机和 ARM64 未适配。
 
 官方下载说明：https://learn.chatgpt.com/docs/windows/windows-app
 
-从 GitHub Releases 下载 Huanjing-Setup-1.1.1.exe，双击安装到独立目录，例如 D:\Huanjing。
+从 GitHub Releases 下载 Huanjing-Setup-1.1.3.exe，双击安装到独立目录，例如 D:\Huanjing。
 默认目录位于当前用户的本地应用目录。通常不需要管理员权限；Node.js、Python 已随包提供。
 保持“自动随 ChatGPT 启用主题”勾选；首次接入可能需要应用正常关闭并重开，请先完成正在进行的操作。
 
